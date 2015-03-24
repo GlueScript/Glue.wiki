@@ -12,8 +12,8 @@
 * Render entity data
   * POST http://render-service/template-for-event -d $data
 * Convert rendered HTML to "email friendly HTML"
-  * POST inline-styles-service -d $html
+  * POST http://inline-styles-service/ -d $html
 * Generate mail _for each subscriber email address_
-  * POST http://mail-gen-service -d $html $address $from
+  * POST http://mail-gen-service/ -d $html $address $from
 * Spool each mail
-  * POST http://mail-service -d mail-body
+  * POST http://mail-service/spool -d mail-body
