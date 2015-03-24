@@ -1,6 +1,6 @@
 # Ideas
 
-## Demonstrate event to mail flow using a script
+## Demonstrate 'event to mail' flow using a script
 
 * An event happens
 * Event handler receives event {"type":"thing-changed", "uri": "http://things/xyz"}
