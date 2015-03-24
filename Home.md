@@ -5,9 +5,9 @@
 * An event happens
 * Event handler receives event {"type":"thing-changed", "uri": "http://things/xyz"}
 * Event handler writes a glue script to perform the following operations
-* Get 'subscriber emails' for entity referred to by uri
-  * GET http://subscriber-service/?entity=uri
-* Get data from uri of event
+* Get a list of subscriber email addresses for the entity referred to by the uri
+  * GET http://subscriber-service/?entity=http://things/xyz
+* Get the data from the uri of the entity
   * GET http://things/xyz
 * Render entity data
   * POST http://render-service/template-for-event -d $data
