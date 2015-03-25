@@ -7,8 +7,25 @@ What about being able to script interactions that take place over an event queue
 * Umpire has rules that state that 3 voters must respond with 'success'
  * Account exists for email
  * Password matches
- * Account is not locked (too many failed logins)
-* Umpire pops an event on the queue
+ * Account unlocked (too many failed logins)
+* Umpire pops a fact on to the queue
 
-    {"type":"authentication.attempt", "email":"john@the-head.net", "password": "already-hashed", "poll-id":"unique string for this poll"}
+    {"type":"authentication.attempt", "email":"john@the-head.net", "password": "already-hashed", "poll-id":"ea31bf6c78"}
 
+* Account exists voter pulls this fact from the queue and looks up the email address
+* Account exists voter pops this fact back on the queue
+
+    {"type":"authentication.email.exists", "email":"john@the-head.net", "password": "already-hashed", "poll.id":"ea31bf6c78", "account.id" : "http://account.net/1234"}
+
+* Now that the account is identified the other voters can work in parallel
+* Password matches voter pulls this event from the queue and compares the password hash with that of "http://account.net/1234"
+* Account unlocked voter pulls this event from the queue and checks the locked state of "http://account.net/1234"
+* Password matches voter pops this fact back on the queue
+
+    {"type":"authentication.password.matches", "email":"john@the-head.net", "password": "already-hashed", "poll.id":"ea31bf6c78", "account.id" : "http://account.net/1234"}
+
+* Account unlocked voter pops this fact back on the queue
+
+    {"type":"authentication.account.unlocked", "email":"john@the-head.net", "password": "already-hashed", "poll.id":"ea31bf6c78", "account.id" : "http://account.net/1234"}
+
+* Umpire's rules state that it waits for the "authentication.email.exists", "authentication.password.matches" and "authentication.account.unlocked" facts and when all three are received for a single "poll.id" then it can respond to the original request.
