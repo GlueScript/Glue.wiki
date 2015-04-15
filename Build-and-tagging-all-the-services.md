@@ -1,34 +1,34 @@
-   #!/bin/bash
+`   #!/bin/bash`
    
-   set -o pipefail
+   `set -o pipefail`
    
-   owner=timrodger
+   `owner=timrodger`
    
-   # build all containers
-   containers=`cat $(dirname $0)/services`
+   `# build all containers`
+   `containers=`cat $(dirname )/services``
    
-   for c in $containers
-   do
-       name=$owner/$c
+   `for c in $containers`
+   `do`
+       `name=$owner/$c`
    
-       cd $c/src
+       `cd $c/src`
    
-       # do not build if test returns error
-       npm test || exit 2
+       `# do not build if test returns error`
+       `npm test || exit 2`
    
-       cd ../ 
+       `cd ../ `
    
-       # tag container with most recent git tag of source 
-       # use $owner/$c:most recent tag - head commit
-       tag=$(git tag -l | tail -n1)-$(git log --oneline | head -n1 | awk '{print $1}')
-       echo building ${name}:${tag}
+       `# tag container with most recent git tag of source `
+       `# use $owner/$c:most recent tag - head commit`
+       `tag=$(git tag -l | tail -n1)-$(git log --oneline | head -n1 | awk '{print }')`
+       `echo building ${name}:${tag}`
    
-       docker build -t ${name}:${tag} . | tee build.log || exit 1
+       `docker build -t ${name}:${tag} . | tee build.log || exit 1`
    
-       ID=$(tail -1 build.log | awk '{print $3;}')
-       docker tag $ID ${name}:latest
+       `ID=$(tail -1 build.log | awk '{print ;}')`
+       `docker tag $ID ${name}:latest`
    
-       rm build.log
+       `rm build.log`
    
-       cd ../ 
-   done
+       `cd ../ `
+   `done`
