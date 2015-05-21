@@ -7,7 +7,7 @@ What about being able to script interactions that take place over an event queue
 * Umpire has rules that state that 3 voters must respond with 'success'
  * Account exists for email
  * Password matches
- * Account unlocked (too many failed logins)
+ * Account unlocked (not too many failed logins)
 * Umpire pops a fact on to the queue
 
     {"type":"authentication.attempt", "email":"john@the-head.net", "password": "already-hashed", "poll-id":"ea31bf6c78"}
